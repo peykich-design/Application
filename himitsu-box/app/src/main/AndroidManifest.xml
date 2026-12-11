@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- INTERNET 権限は持たない（外部へ一切通信しない）。 -->
+
+    <!-- 個人側のアプリ一覧を出すため（個人利用前提なので許容）。 -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <!-- 箱側で再起動を受けて、必ずロック状態から始めるため。 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- 個人側 → 箱側の命令用。自分と同じ署名のアプリだけが持てる。 -->
+    <permission
+        android:name="com.peykich.himitsu.permission.BOX_COMMAND"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.peykich.himitsu.permission.BOX_COMMAND" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Himitsu"
+        tools:ignore="DataExtractionRules">
+
+        <!-- 個人側でも箱側でも動く画面。どちら側かは MainActivity が判定する。 -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ===== 箱側（プロファイルオーナー）だけで使う部品 ===== -->
+
+        <receiver
+            android:name=".box.HimitsuAdminReceiver"
+            android:description="@string/admin_description"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 作成完了時に OS から箱側で起動される（ACTION_PROVISIONING_SUCCESSFUL / ACTION_ADMIN_POLICY_COMPLIANCE）。 -->
+        <activity
+            android:name=".box.ProvisioningDoneActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:theme="@style/Theme.Himitsu.Translucent">
+            <intent-filter>
+                <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.app.action.ADMIN_POLICY_COMPLIANCE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 個人側からの命令を受ける。既定は無効で、箱側の初期化（BoxSetup）が箱の中でだけ有効にする。
+             個人側では無効のままなので、個人側からこの命令を出すと箱側にだけ届く。 -->
+        <activity
+            android:name=".box.BoxCommandActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:permission="com.peykich.himitsu.permission.BOX_COMMAND"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Himitsu.Translucent">
+            <intent-filter>
+                <action android:name="com.peykich.himitsu.action.BOX_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".box.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

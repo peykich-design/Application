@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ひみつ箱</string>
+    <string name="admin_description">ひみつ箱（仕事用プロファイル）を管理し、中のアプリの表示・非表示を切り替えます。</string>
+    <string name="box_name">ひみつ箱</string>
+</resources>

@@ -14,6 +14,8 @@ Android に限らず、Web・サーバーなど複数のアプリを**アプリ�
 | `switchbot-panel/` | SwitchBot の機器とシーンをソファ横の常設スマホから操作するパネルアプリ（Android）。決まりは `switchbot-panel/CLAUDE.md` |
 | `knowledge-vault/` | 仕事・趣味の知見と日記を1タップで記録し、Gemini で整形して Obsidian 互換の md に保存するアプリ（Android）。決まりは `knowledge-vault/CLAUDE.md` |
 | `padmapper/` | Steam 入力の代わりに、コントローラー（Vader 4 Pro）の入力をキーボード/マウスに変換する Windows 用常駐ソフト（C# / WPF）。決まりは `padmapper/CLAUDE.md` |
+| `himitsu-box/` | 仕事用プロファイルを使った、Galaxy のセキュリティフォルダ風アプリ「ひみつ箱」（Android）。決まりは `himitsu-box/CLAUDE.md` |
+| `.github/workflows/himitsu-box.yml` | ひみつ箱のビルドと単体テスト → APK をリリースに配置 |
 | `.github/workflows/padmapper.yml` | PadMapper を Windows でビルド・単体テスト・起動確認 → exe をリリースに配置 |
 | `.github/workflows/knowledge-vault.yml` | ナレッジ記録アプリのビルドと単体テスト → APK をリリースに配置 |
 | `.github/workflows/switchbot-panel.yml` | パネルアプリのビルドと単体テスト → APK をリリースに配置 |
@@ -77,7 +79,7 @@ CI が必要なら `.github/workflows/<アプリ名>.yml` を作り、`paths: ["
 ### 秘密情報
 - API キー・トークン・パスワードはリポジトリに入れない（コード、設定ファイル、ドキュメント、テスト用データを含む）。
   CI で必要なものは GitHub の Secrets に置く（例：`GEMINI_API_KEY`）。アプリでは利用者が画面から入力する。
-- 例外は、公開して問題ないと決めた個人インストール用の署名鍵（`amazon-ai-reader-app/app/signing.keystore`、`switchbot-panel/app/signing.keystore`）だけ。
+- 例外は、公開して問題ないと決めた個人インストール用の署名鍵（`amazon-ai-reader-app/app/signing.keystore`、`switchbot-panel/app/signing.keystore`、`himitsu-box/app/signing.keystore`）だけ。
 
 ### その他
 - ユーザーはスマホから操作していることが多い。手順は短く、スマホで実行できる形で案内する。

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 箱（仕事用プロファイル）のプロファイルオーナーとして使う。wipe-data は「箱を削除する」（M3）のため。 -->
+<device-admin>
+    <uses-policies>
+        <wipe-data />
+    </uses-policies>
+</device-admin>

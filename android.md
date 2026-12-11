@@ -46,3 +46,17 @@
 - FTS4 の標準の区切り（simple）は日本語を単語に分けないため、文が丸ごと1語になり、部分一致で見つからない。
   → 漢字・かな・カナの連続を2文字ずつ（バイグラム）に分けて空白区切りで FTS に入れ、検索語も同じく分けてフレーズ検索（`"条件 件付 付き"`）にする。
   1文字の語は前方一致（`猫*`）。実例：`knowledge-vault/app/src/main/java/com/peykich/knowledge/domain/SearchTokens.kt`。
+
+## 仕事用プロファイル（Managed Profile）を自作アプリで作る・操作する
+実例：`himitsu-box/`（詳しい作りは `himitsu-box/CLAUDE.md`）。
+- 作成は `ACTION_PROVISION_MANAGED_PROFILE` に `EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME` を付けて起動する（2026-12確認、公式リファレンス）。
+  `ACTION_PROVISION_MANAGED_DEVICE` は API 31 で非推奨になり、Android 12 以降で使うと作成が失敗する。こちらは使わない。
+- 作成後の箱は、プロファイルオーナー（箱側のアプリ）が `setProfileEnabled()` を呼ぶまで隠れたまま。
+  作成完了は `onProfileProvisioningComplete`（ブロードキャスト）と `ACTION_PROVISIONING_SUCCESSFUL`（アクティビティ、こちらが早い）の両方で来るので、どちらでも同じ初期化を冪等に呼ぶ。
+  Android 10 以降は `ACTION_ADMIN_POLICY_COMPLIANCE` のアクティビティも用意し `RESULT_OK` を返す（どちらが来るかは機種によるという情報あり。未確認）。
+- 管理 API（`DevicePolicyManager`）は**箱側で動くアプリからしか呼べない**。個人側から命令するには、箱側で
+  `addCrossProfileIntentFilter(..., FLAG_PARENT_CAN_ACCESS_MANAGED)` を登録し、個人側から `startActivityForResult` で投げる。
+  受け口のアクティビティは個人側では無効にしておくと、選択画面が出ずに箱側へだけ届く。
+  転送を経由しても結果と `callingPackage` が戻るかは**実機で未確認**（`himitsu-box` の診断 4 で確かめる）。
+- `CrossProfileApps.getTargetUserProfiles()` が返すのは「自分のアプリが入っていて、有効で、隠れていない」別プロファイルだけ。
+  作成直後（`setProfileEnabled` 前）は空になる。
