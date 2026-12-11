@@ -19,7 +19,7 @@ class BoxCommandActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val start = SystemClock.elapsedRealtime()
-        val result = handle(intent)
+        val result = handle(intent ?: Intent())
         val data = Intent().apply {
             putExtra(BoxProtocol.R_OK, result.ok)
             putExtra(BoxProtocol.R_MESSAGE, result.message)
@@ -31,7 +31,7 @@ class BoxCommandActivity : Activity() {
         finish()
     }
 
-    private fun handle(intent: Intent?): BoxResult {
+    private fun handle(intent: Intent): BoxResult {
         val callingPkg = callingPackage
         val callingUid = if (Build.VERSION.SDK_INT >= 34) launchedFromUid else CallerCheck.UNKNOWN_UID
         val verdict = CallerCheck.verify(packageName, Process.myUid(), callingPkg, callingUid)
@@ -39,8 +39,8 @@ class BoxCommandActivity : Activity() {
             AppLog.w("命令を拒否: ${verdict.reason}")
             return BoxResult(false, "命令を拒否しました: ${verdict.reason}")
         }
-        val command = Command.parse(intent?.getStringExtra(BoxProtocol.EXTRA_COMMAND))
-            ?: return BoxResult(false, "不明な命令です: ${intent?.getStringExtra(BoxProtocol.EXTRA_COMMAND)}")
+        val command = Command.parse(intent.getStringExtra(BoxProtocol.EXTRA_COMMAND))
+            ?: return BoxResult(false, "不明な命令です: ${intent.getStringExtra(BoxProtocol.EXTRA_COMMAND)}")
         val pkg = intent.getStringExtra(BoxProtocol.EXTRA_PACKAGE)
         val flag = intent.getBooleanExtra(BoxProtocol.EXTRA_FLAG, false)
         AppLog.i("命令を受信: $command ${pkg ?: ""} ${if (pkg != null) flag else ""}")
