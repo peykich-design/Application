@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 孫の手工房の共通スタイル：背景 #2E3B43 にカラフルなモチーフ。宝箱と鍵穴。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- ふた -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M34,48 L34,42 Q34,34 42,34 L66,34 Q74,34 74,42 L74,48 Z" />
+    <!-- 箱 -->
+    <path
+        android:fillColor="#E57373"
+        android:pathData="M32,50 L76,50 L76,72 Q76,76 72,76 L36,76 Q32,76 32,72 Z" />
+    <!-- 帯 -->
+    <path
+        android:fillColor="#4DB6AC"
+        android:pathData="M32,48 L76,48 L76,53 L32,53 Z" />
+    <!-- 留め金 -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M48,45 L60,45 Q62,45 62,47 L62,61 Q62,63 60,63 L48,63 Q46,63 46,61 L46,47 Q46,45 48,45 Z" />
+    <!-- 鍵穴 -->
+    <path
+        android:fillColor="#2E3B43"
+        android:pathData="M54,50 A3,3 0 1 1 53.99,50 Z M52.5,54 L55.5,54 L56.5,59 L51.5,59 Z" />
+</vector>
